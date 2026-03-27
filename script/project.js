@@ -150,21 +150,13 @@ function _runTransition() {
         statuses = 15;
         _fadeTransition("#stp12", "#stp13", startStep13, showNextButton);
     }
-    // End of Experiment
+    // End of Experiment → Step 14
     else if (statuses == 15 && f == 130) {
         let stp13 = document.querySelector("#stp13");
         stp13.style.opacity = "0";
         setTimeout(function () { stp13.style.visibility = "hidden"; }, 300);
-        document.querySelector("#expon").style.opacity = "100%";
-        document.querySelector("#expon").style.visibility = "visible";
-        document.querySelector("#titletext").style.visibility = "visible";
-        document.querySelector("#titletext").innerHTML = "Experiment Completed!<br><span style='font-size: 0.6em; color: lime;'>You have successfully determined the Polenske Value.</span>";
-        document.querySelector("#titletext").style.fontSize = "4vw";
-        document.querySelector("#titletext").style.opacity = "100%";
-        startbutton.style.visibility = "visible";
-        startbutton.innerText = "RESTART";
-        startbutton.onclick = function () { location.reload(); };
-        ins.innerText = "Congratulations!";
+        // Navigate to Step 14 conclusion page
+        setTimeout(function () { window.location.href = 'step14.html'; }, 400);
     }
 }
 
@@ -205,6 +197,12 @@ function start() {
         // Any other click on start delegates to goToNextStep
         goToNextStep();
     }
+}
+
+// ── Store titration readings for Step 14 ────────────────────────────────────
+// Called at end of each titration step with the simulated reading
+function storeTitrationValue(key, value) {
+    sessionStorage.setItem('ghee_' + key, value);
 }
 
 // ── skip functions ────────────────────────────────────────────────────────────
